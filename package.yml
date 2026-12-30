@@ -1,5 +1,5 @@
 package: community.lazycat.app.neuttsminibox
-version: 0.1.3
+version: 0.1.2
 name: NeuTTS Mini Box
 description: Generate speech and create custom voices on your microserver with NeuTTS Mini 1.
 author: ca-x
