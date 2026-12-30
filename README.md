@@ -4,7 +4,7 @@
 
 ## 使用
 
-- 需要 x86-64（AVX2、FMA、F16C）和懒猫系统 1.6.3 或更高。单实例运行，`public_path: ["/"]` 允许直接打开页面。安装时设置强随机 API Key（至少 16 位，建议 32 位），打开页面后在 **API Key** 栏填写密钥并点击「连接」。外部客户端使用应用域名下的 `/v1/audio/speech` 和 `Authorization: Bearer <API Key>`，详见[调用示例](https://github.com/ca-x/neutts-mini-box#openai-格式接口)。
+- 需要 x86-64（AVX2、FMA、F16C）和懒猫系统 1.6.3 或更高。单实例运行，`public_path: ["/"]` 允许直接打开页面。安装向导默认随机生成 32 位 API Key，也可自行修改（至少 16 位）。请复制并妥善保存，打开页面后在 **API Key** 栏填写密钥并点击「连接」。外部客户端使用应用域名下的 `/v1/audio/speech` 和 `Authorization: Bearer <API Key>`，详见[调用示例](https://github.com/ca-x/neutts-mini-box#openai-格式接口)。
 - **持有密钥的人共享所有音色和模型管理权限**，请仅向可信用户提供。网盘保存仍需登录懒猫。
 - 在语音合成页选 `wei` 朗读中文或 `amelia` 朗读英语。试听后可将 WAV 保存到本地或网盘。
 - 需要自定义音色时，在制作音色页命名、选择语言、填写朗读原文并允许麦克风，安静地读 5 秒。录音发送到自己的微服，持久化音色编码和原文，不保存原始录音。请仅使用本人或明确授权的声音。

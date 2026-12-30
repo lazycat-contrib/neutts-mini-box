@@ -77,7 +77,7 @@ services:
     binds:
       - /lzcapp/var/studio:/data
 usage: |
-  需要支持 AVX2、FMA 和 F16C 的 x86-64 CPU。单实例共享模型和音色。网页可直接打开，在 API Key 中填写安装时设置的密钥，点击连接。
+  需要支持 AVX2、FMA 和 F16C 的 x86-64 CPU。单实例共享模型和音色。网页可直接打开，在 API Key 中填写安装向导生成或自定义的密钥，点击连接。
   选择 wei 朗读中文，或 amelia 朗读英文。合成后可试听，保存 WAV 时可选择网盘或本地。
   制作音色需允许麦克风，安静地朗读原文 5 秒。仅使用本人或获授权的声音。服务器保留音色编码及原文，请妥善保护数据。
   已内置主模型、解码器和 Voice Encoder，修复或补充日语词典请选择 ModelScope。外部客户端可通过 /v1/audio/speech 调用，使用相同的 Bearer 密钥。网盘保存需要登录懒猫。
