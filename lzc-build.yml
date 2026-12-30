@@ -1,4 +1,5 @@
 manifest: ./lzc-manifest.yml
+deploy_params: ./lzc-deploy-params.yml
 pkgout: ./dist
 icon: ./icon.png
 contentdir: ./content

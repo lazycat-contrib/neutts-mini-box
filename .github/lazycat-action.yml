@@ -13,7 +13,7 @@ update:
 release:
   use_github_release_notes: false
   store_changelog_format: plain
-  changelog_template: 'NeuTTS Mini Box {{.Version}}：本地合成、麦克风制作音色、WAV 保存和模型校验。'
+  changelog_template: 'NeuTTS Mini Box {{.Version}}：单实例运行，网页可直接访问，使用 API Key 连接并共享模型和音色。'
 build:
   toolchains:
     - kind: docker
@@ -32,7 +32,7 @@ stores:
 
         允许麦克风权限后，按原文朗读 5 秒即可创建音色。录音发送到自己的微服编码，保留音色和原文，不保存原始录音。请仅使用本人或已获授权的声音。内置 NeuTTS Mini 1、解码器和 Voice Encoder，可校验文件并通过 ModelScope 修复。
 
-        管理员从启动器登录使用，需要支持 AVX2、FMA、F16C 的 x86-64 CPU。程序代码为 MIT，模型与运行时适用 NeuTTS Open License 1.1，请查阅项目授权及商业用途限制。
+        单实例运行，网页可直接打开，使用安装时设置的 API Key 连接。持有密钥的用户共享音色和模型管理权限，需要支持 AVX2、FMA、F16C 的 x86-64 CPU。程序代码为 MIT，模型与运行时适用 NeuTTS Open License 1.1，请查阅项目授权及商业用途限制。
       keywords: 语音合成,文字转语音,TTS,音色,NeuTTS
       source: https://github.com/ca-x/neutts-mini-box
       source_author: ca-x

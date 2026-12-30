@@ -1,0 +1,11 @@
+params:
+  - id: api_key
+    type: secret
+    name: Shared API key
+    description: Minimum 16 characters. Use 32 random letters and digits. This key gives full access to shared voices and model management.
+    optional: false
+locales:
+  zh:
+    api_key:
+      name: 共享 API Key
+      description: 最少 16 位，建议使用 32 位随机英文字母和数字。请妥善保存，持有者可使用共享音色、合成语音和管理模型。
