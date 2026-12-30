@@ -1,0 +1,96 @@
+application:
+  subdomain: neuttsmini
+  multi_instance: true
+  background_task: true
+  upstreams:
+    - location: /api/
+      backend: http://studio:8787/api/
+    - location: /v1/
+      backend: http://studio:8787/v1/
+    - location: /
+      backend: file:///lzcapp/pkg/content/www
+  injects:
+    - id: studio-auth
+      on: request
+      auth_required: true
+      when: ["/api/*", "/v1/*"]
+      do:
+        - src: |
+            ctx.headers.del("Authorization");
+            const origin = ctx.headers.get("Origin");
+            const allowed = origin ? origin === "https://{{ .S.AppDomain }}" : ctx.headers.get("Sec-Fetch-Site") === "same-origin";
+            if (!ctx.safe_uid || ctx.safe_uid !== {{ .S.DeployUID | toString | toJson }} || !allowed) {
+              ctx.response.send(403, "Open your own NeuTTS Mini Box in LazyCat.");
+              return;
+            }
+            ctx.headers.set("Authorization", "Bearer {{ stable_secret (printf "neutts-%v" .S.DeployUID) | sha256sum }}");
+    - id: studio-file-picker
+      on: browser
+      auth_required: true
+      when: ["/*"]
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          params:
+            fileBridgeRoot: /__lazycat_file_bridge
+    - id: lazycat-file-bridge
+      on: request
+      auth_required: true
+      when: ["/__lazycat_file_bridge/*"]
+      do:
+        - src: |
+            const domain = "{{ .S.AppDomain }}";
+            const box = /^[a-z0-9-]+\.([a-z0-9.-]+\.heiyu\.space)$/i.exec(domain);
+            const origin = ctx.headers.get("Origin");
+            const sameSite = ctx.headers.get("Sec-Fetch-Site") === "same-origin";
+            if (!ctx.safe_uid || ctx.safe_uid !== {{ .S.DeployUID | toString | toJson }} ||
+                !box || (origin ? origin !== "https://" + domain : !sameSite)) {
+              ctx.response.send(403, "Open the file picker from NeuTTS Mini Box.");
+              return;
+            }
+            if (!["GET", "HEAD", "PUT"].includes(ctx.request.method)) {
+              ctx.response.send(405, "Unsupported file operation.");
+              return;
+            }
+            const prefix = "/__lazycat_file_bridge/";
+            const path = ctx.request.path;
+            const invalidSegment = segment => {
+              for (let depth = 0; depth < 4; depth++) {
+                const decoded = segment.replace(/%(25|2e|2f|5c|00)/gi,
+                  (match, hex) => String.fromCharCode(parseInt(hex, 16)));
+                if (decoded === segment) return segment === "." || segment === ".." || /[\/\\\0]/.test(segment);
+                segment = decoded;
+              }
+              return true;
+            };
+            if (!path.startsWith(prefix) || path.slice(prefix.length).split("/").some(invalidSegment)) {
+              ctx.response.send(400, "Invalid file path.");
+              return;
+            }
+            const cookies = String(ctx.headers.get("Cookie") || "").split(";")
+              .map(part => part.trim()).filter(part => part && !part.startsWith("user_auth="));
+            ctx.headers.del("Cookie");
+            if (cookies.length) ctx.headers.set("Cookie", cookies.join("; "));
+            ctx.headers.del("Authorization");
+            ctx.headers.del("X-Yunn-Gateway");
+            ctx.headers.del("Origin");
+            ctx.headers.del("Referer");
+            ctx.proxy.to("https://file." + box[1], {
+              path: "/files/home/" + path.slice(prefix.length),
+              query: "", use_target_host: true, timeout_ms: 120000, on_fail: "error"
+            });
+services:
+  studio:
+    image: embed:studio
+    run_as: "10001:10001"
+    environment:
+      - 'NEUTTS_API_KEY={{ stable_secret (printf "neutts-%v" .S.DeployUID) | sha256sum }}'
+      - 'NEUTTS_DATA=/data/{{ .S.DeployUID | toString | sha256sum }}'
+      - NEUTTS_BIND=0.0.0.0:8787
+    binds:
+      - /lzcapp/var/studio:/data
+usage: |
+  需要支持 AVX2、FMA 和 F16C 的 x86-64 CPU。管理员从启动器打开，自动鉴权，不需要填写 API Key。
+  选择 wei 朗读中文，或 amelia 朗读英文。合成后可试听，保存 WAV 时可选择网盘或本地。
+  制作音色需允许麦克风，安静地朗读原文 5 秒。仅使用本人或获授权的声音。服务器保留音色编码及原文，请妥善保护数据。
+  已内置主模型、解码器和 Voice Encoder，修复或补充日语词典请选择 ModelScope。仅限登录后的网页访问，不对外开放 API 端口。
+  模型及运行时适用 NeuTTS Open License 1.1，使用前请查看项目授权条款。

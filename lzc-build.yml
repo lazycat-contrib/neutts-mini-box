@@ -1,0 +1,9 @@
+manifest: ./lzc-manifest.yml
+pkgout: ./dist
+icon: ./icon.png
+contentdir: ./content
+images:
+  studio:
+    dockerfile: Dockerfile
+    context: .
+    builder: local

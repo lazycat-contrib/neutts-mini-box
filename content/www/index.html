@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>NeuTTS Mini Box</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#f3f6f7, #101517);
+      --panel: light-dark(white, #1b2226);
+      --ink: light-dark(#162a32, #eef6f8);
+      --line: light-dark(#d9e2e5, #364146);
+      --hint: light-dark(#536970, #afc3ce);
+      --accent: light-dark(#006b67, #67ded1);
+      --contrast: light-dark(white, #072a29);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: clamp(16px, 5vw, 60px) 16px;
+      max-width: 840px;
+      background: var(--page);
+      color: var(--ink);
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.7px;
+      margin: 0 auto 0 0;
+    }
+    svg {
+      color: var(--accent);
+    }
+    main {
+      background: var(--panel);
+      border-radius: 22px;
+      padding: clamp(16px, 4vw, 32px);
+      margin: 26px 0 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 36px #132d3507;
+    }
+    nav {
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+      gap: 22px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      color: inherit;
+      background: var(--panel);
+      padding: 9px 12px;
+      max-width: 100%;
+    }
+    input:not([type="checkbox"]),
+    textarea,
+    audio {
+      width: 100%;
+      display: block;
+      margin: 8px 0;
+    }
+    textarea {
+      resize: vertical;
+      line-height: 1.8;
+      font-size: 17px;
+      padding: 16px;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 550;
+    }
+    button:hover {
+      border-color: var(--accent);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    nav button {
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      padding: 9px 0;
+      color: var(--hint);
+    }
+    nav button[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: currentColor;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--contrast);
+      padding: 10px 20px;
+      border: none;
+    }
+    label {
+      display: block;
+      font-weight: 550;
+      margin: 14px 0;
+    }
+    p,
+    output,
+    summary,
+    small {
+      color: var(--hint);
+    }
+    summary {
+      cursor: pointer;
+    }
+    output {
+      display: block;
+      overflow-wrap: anywhere;
+      margin: 16px 0;
+      min-height: 24px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: var(--accent);
+    }
+    audio {
+      margin-top: 20px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    details {
+      margin-bottom: 12px;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    @media (max-width: 540px) {
+      header { gap: 7px; }
+      header svg { width: 23px; }
+      h1 { font-size: 18px; }
+      header select { font-size: 13px; padding: 6px 3px; }
+      main { margin-top: 18px; }
+      nav { gap: 4px; justify-content: space-between; margin-bottom: 16px; }
+      nav button { font-size: clamp(12px, 3.6vw, 15px); }
+      textarea { padding: 12px; }
+    }
+  </style>
+  <header>
+    <svg
+      width="33"
+      height="34"
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M3 14v4M9 9v14M15 3v26M21 8v16M27 13v6" />
+    </svg>
+    <h1>NeuTTS Mini Box</h1>
+    <select id="theme" aria-label="Theme">
+      <option value="system" data-en="System">跟随系统</option>
+      <option value="light" data-en="Light">浅色</option>
+      <option value="dark" data-en="Dark">深色</option></select
+    ><select id="language" aria-label="Language">
+      <option value="zh">简体中文</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+  <main>
+    <nav>
+      <button aria-pressed="true" data-en="Speech">语音合成</button
+      ><button data-en="Voice studio">制作音色</button
+      ><button data-en="Models">模型管理</button
+      ><button data-en="API access">API 接入</button>
+    </nav>
+    <details id="auth">
+      <summary>API Key</summary>
+      <label>Bearer <input type="password" id="key" autocomplete="off" /></label
+      ><button id="connect" data-en="Connect">连接</button>
+    </details>
+    <section>
+      <label
+        ><span data-en="Voice">朗读音色</span>　<select
+          id="voice"
+        ></select></label
+      ><label
+        ><span data-en="Script">朗读文本</span
+        ><textarea id="text" rows="5" maxlength="4096">
+欢迎来到声音工作室。让我们从一句简单的问候开始。</textarea>
+      </label>
+      <div class="row">
+        <button class="primary" id="speak" data-en="Generate & play">
+          合成并播放</button
+        ><a id="save" download="speech.wav" hidden data-en="Save WAV"
+          >保存 WAV</a
+        >
+      </div>
+      <audio controls hidden></audio>
+    </section>
+    <section hidden>
+      <label
+        ><span data-en="Voice ID · letters, digits, - or _"
+          >音色名称 · 英文、数字、- 或 _</span
+        ><input id="name" maxlength="48" placeholder="reader_01" /></label
+      ><label
+        ><span data-en="Recording language">录音语言</span>　<select
+          id="lang"
+        ></select></label
+      ><label
+        ><span data-en="Read this transcript in a quiet place"
+          >请在安静环境中朗读以下原文</span
+        ><textarea id="transcript" rows="2">
+今天天气很好，我们沿着河边的小路，一直走到了公园。</textarea>
+      </label>
+      <p
+        data-en="Only record with permission. Audio goes to this server for encoding. It stores the voice and transcript, not the recording. HTTPS or localhost required."
+      >
+        请仅录制本人或已获授权的声音。录音将发给当前服务器编码，仅保存音色和原文。麦克风要求
+        HTTPS 或 localhost。
+      </p>
+      <button class="primary" id="record" data-en="Record for 5 seconds">
+        开始录音 · 5 秒
+      </button>
+    </section>
+    <section hidden>
+      <label
+        ><span data-en="Source">下载来源</span>　<select id="source">
+          <option value="ms">ModelScope</option>
+          <option value="hf">Hugging Face</option>
+        </select></label
+      >
+      <p
+        data-en="Includes the backbone, decoder and Voice Encoder. Hugging Face requires HF_TOKEN on the server."
+      >
+        安装包内含主模型、解码器和 Voice Encoder。Hugging Face 下载需服务端配置
+        HF_TOKEN。
+      </p>
+      <label
+        ><input type="checkbox" id="ja" />
+        <span data-en="Japanese dictionary · 103 MB"
+          >日语词典 · 103 MB</span
+        ></label
+      >
+      <div class="row">
+        <button class="primary" id="download" data-en="Download & repair">
+          下载与修复</button
+        ><button id="check" data-en="Verify files">校验文件</button>
+      </div>
+      <pre id="report"></pre>
+    </section>
+    <section hidden>
+      <p data-en="OpenAI-compatible speech · use the selected voice ID">
+        OpenAI 兼容语音接口 · 使用选中的音色名称
+      </p>
+      <pre id="example"></pre>
+    </section>
+    <output aria-live="polite"></output>
+  </main>
+  <footer>
+    <small>NeuTTS Mini 1　/　Q8_0</small
+    ><small>24 kHz　·　MP3 / WAV / PCM</small>
+  </footer>
+  <script src="/app.js" defer></script>
+</html>
