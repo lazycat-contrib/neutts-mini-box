@@ -43,18 +43,18 @@ theme.value = localStorage.theme || "system";
 theme.onchange = language.onchange = preferences;
 preferences();
 async function request(path, data) {
-    const key = input("key").value;
     const res = await fetch(path, {
+        mode: "same-origin",
         method: data ? "POST" : "GET",
         headers: {
             "Content-Type": "application/json",
-            ...(key ? { Authorization: `Bearer ${key}` } : {}),
+            "X-NeuTTS-Web": "1",
         },
         body: data ? JSON.stringify(data) : undefined,
     });
     if (!res.ok) {
-        if (res.status === 401)
-            byId("auth").open = true;
+        if (res.status === 401 || res.status === 403)
+            throw Error(t("请先登录懒猫，再从启动器打开应用。", "Sign in to LazyCat and open the app from the launcher."));
         const msg = await res.text();
         let detail;
         try {
@@ -66,7 +66,7 @@ async function request(path, data) {
     return res;
 }
 async function run(fn) {
-    const controls = document.querySelectorAll("section button,#connect");
+    const controls = document.querySelectorAll("section button");
     controls.forEach((b) => (b.disabled = true));
     statusLine.value = t("处理中…", "Working…");
     try {
@@ -74,7 +74,7 @@ async function run(fn) {
         statusLine.value = t("已完成", "Ready");
     }
     catch (e) {
-        statusLine.value = String(e);
+        statusLine.value = e.message || String(e);
     }
     finally {
         controls.forEach((b) => (b.disabled = false));
@@ -84,9 +84,8 @@ async function refresh() {
     const list = await (await request("/api/voices")).json();
     voice.replaceChildren(...list.map((v) => new Option(`${v.name} · ${v.language}`, v.name)));
     voice.value = "wei";
-    byId("auth").open = false;
 }
-byId("connect").onclick = () => run(refresh);
+byId("copy").onclick = () => run(() => navigator.clipboard.writeText(byId("example").textContent));
 void run(refresh);
 byId("speak").onclick = () => run(async () => {
     const r = await request("/v1/audio/speech", {

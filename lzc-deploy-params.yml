@@ -1,12 +1,12 @@
 params:
   - id: api_key
     type: secret
-    name: Shared API key
-    description: Save the automatically generated 32-character key. Custom keys must be at least 16 characters. This key gives full access to shared voices and model management.
+    name: External speech API key
+    description: Save the automatically generated 32-character key. Custom keys must be at least 16 characters. Only external speech clients need this key.
     default_value: "$random(len=32)"
     optional: false
 locales:
   zh:
     api_key:
-      name: 共享 API Key
-      description: 请保存向导自动生成的 32 位密钥。自定义密钥至少 16 位。持有者可使用共享音色、合成语音和管理模型。
+      name: 外部语音接口 API Key
+      description: 请保存向导自动生成的 32 位密钥。自定义密钥至少 16 位。仅外部客户端调用语音合成时需要，网页无需填写。

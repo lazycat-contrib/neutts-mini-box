@@ -4,8 +4,8 @@
 
 ## 使用
 
-- 需要 x86-64（AVX2、FMA、F16C）和懒猫系统 1.6.3 或更高。单实例运行，`public_path: ["/"]` 允许直接打开页面。安装向导默认随机生成 32 位 API Key，也可自行修改（至少 16 位）。请复制并妥善保存，打开页面后在 **API Key** 栏填写密钥并点击「连接」。外部客户端使用应用域名下的 `/v1/audio/speech` 和 `Authorization: Bearer <API Key>`，详见[调用示例](https://github.com/ca-x/neutts-mini-box#openai-格式接口)。
-- **持有密钥的人共享所有音色和模型管理权限**，请仅向可信用户提供。网盘保存仍需登录懒猫。
+- 需要 x86-64（AVX2、FMA、F16C）和懒猫系统 1.6.3 或更高。单实例运行，`public_path: ["/"]` 允许直接打开页面。安装向导默认随机生成 32 位 API Key，也可自行修改（至少 16 位）。登录懒猫后从启动器打开，语音合成、制作音色、模型管理均无需输入密钥。外部客户端使用应用域名下的 `/v1/audio/speech` 和 `Authorization: Bearer <API Key>`，详见[调用示例](https://github.com/ca-x/neutts-mini-box#openai-格式接口)。
+- **登录用户共享音色和模型管理权限，持有密钥的外部客户端可合成语音**，请仅向可信用户提供。网盘保存仍需登录懒猫。
 - 在语音合成页选 `wei` 朗读中文或 `amelia` 朗读英语。试听后可将 WAV 保存到本地或网盘。
 - 需要自定义音色时，在制作音色页命名、选择语言、填写朗读原文并允许麦克风，安静地读 5 秒。录音发送到自己的微服，持久化音色编码和原文，不保存原始录音。请仅使用本人或明确授权的声音。
 - 主模型、解码器与 Voice Encoder 随镜像提供。需要修复或下载日语词典时选择 ModelScope。共享模型和音色保存在 `/lzcapp/var/studio`。请停用应用后备份；不要删除应用数据。
@@ -22,6 +22,6 @@
 ## 打包与授权
 
 - 桌面和手机截图分别来自同一版本 Web 界面的 1440×810 与 414×896 浏览器视口。商店上传时统一裁剪为 16:9，`screenshots/store` 中的手机图只在两侧及上下补齐画布以保留完整原图。
-- `content/www` 对应上游 v0.1.2 的 `web/index.html`、`web/app.js`。由懒猫提供页面以接入[网盘选择器](https://developer.lazycat.cloud/lazycat-injects/lzc-file-chooser-inject.js)，推理由同版本 Docker 服务执行。使用 `embed:studio` 将整个 amd64 镜像嵌入 LPK，无需安装时再访问 GHCR。更新时同步 Web、`package.yml` 以及 `Dockerfile` 的版本标签和平台镜像摘要。构建依赖 Docker Buildx。
+- `content/www` 的网页鉴权适配了懒猫登录态，基于上游 v0.1.2 的 `web/index.html`、`web/app.js`。由懒猫提供页面以接入[网盘选择器](https://developer.lazycat.cloud/lazycat-injects/lzc-file-chooser-inject.js)，推理由同版本 Docker 服务执行。使用 `embed:studio` 将整个 amd64 镜像嵌入 LPK，无需安装时再访问 GHCR。更新时同步 Web、`package.yml` 以及 `Dockerfile` 的版本标签和平台镜像摘要。构建依赖 Docker Buildx。
 - 仅 `v*` 标签触发 LazyCat LPK 工作流。使用同一 LPK 发布 GitHub Release、喵喵商店并提交官方审核。发布需要组织提供 `LZC_API_TOKEN`、`APPSTORE_URL`、`APPSTORE_TOKEN` 和可选的 `PRIVATE_STORE_GROUP_CODES`。
 - 上游代码 MIT；懒猫选择器保留原许可。模型、音色与运行时遵循 [NeuTTS Open License 1.1 及第三方声明](https://github.com/ca-x/neutts-mini-box/tree/main/licenses)，不适用 MIT；商业使用须注意年收入门槛及输出用途限制。

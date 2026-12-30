@@ -123,12 +123,8 @@
     }
     p,
     output,
-    summary,
     small {
       color: var(--hint);
-    }
-    summary {
-      cursor: pointer;
     }
     output {
       display: block;
@@ -151,9 +147,6 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-    }
-    details {
-      margin-bottom: 12px;
     }
     input[type="checkbox"] {
       accent-color: var(--accent);
@@ -203,11 +196,6 @@
       ><button data-en="Models">模型管理</button
       ><button data-en="API access">API 接入</button>
     </nav>
-    <details id="auth">
-      <summary>API Key</summary>
-      <label>Bearer <input type="password" id="key" autocomplete="off" /></label
-      ><button id="connect" data-en="Connect">连接</button>
-    </details>
     <section>
       <label
         ><span data-en="Voice">朗读音色</span>　<select
@@ -282,7 +270,9 @@
       <p data-en="OpenAI-compatible speech · use the selected voice ID">
         OpenAI 兼容语音接口 · 使用选中的音色名称
       </p>
+      <p data-en="Only external clients need the API key from setup. Set NEUTTS_API_KEY before running the example.">仅外部客户端需要安装向导中的 API Key。运行示例前请设置环境变量 NEUTTS_API_KEY。</p>
       <pre id="example"></pre>
+      <button id="copy" data-en="Copy example">复制示例</button>
     </section>
     <output aria-live="polite"></output>
   </main>
@@ -290,5 +280,5 @@
     <small>NeuTTS Mini 1　/　Q8_0</small
     ><small>24 kHz　·　MP3 / WAV / PCM</small>
   </footer>
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=0.1.4" defer></script>
 </html>

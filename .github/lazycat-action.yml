@@ -13,7 +13,7 @@ update:
 release:
   use_github_release_notes: false
   store_changelog_format: plain
-  changelog_template: 'NeuTTS Mini Box {{.Version}}：安装向导默认随机生成 32 位 API Key，也可手动输入至少 16 位的自定义密钥。'
+  changelog_template: 'NeuTTS Mini Box {{.Version}}：登录懒猫即可合成语音、制作音色和管理模型，无需填写 API Key。外部调用仍需密钥。'
 build:
   toolchains:
     - kind: docker
@@ -32,7 +32,7 @@ stores:
 
         允许麦克风权限后，按原文朗读 5 秒即可创建音色。录音发送到自己的微服编码，保留音色和原文，不保存原始录音。请仅使用本人或已获授权的声音。内置 NeuTTS Mini 1、解码器和 Voice Encoder，可校验文件并通过 ModelScope 修复。
 
-        单实例运行，网页可直接打开，使用安装向导生成或自定义的 API Key 连接。持有密钥的用户共享音色和模型管理权限，需要支持 AVX2、FMA、F16C 的 x86-64 CPU。程序代码为 MIT，模型与运行时适用 NeuTTS Open License 1.1，请查阅项目授权及商业用途限制。
+        单实例运行，网页登录懒猫即可使用，无需填写 API Key。登录用户共享音色和模型管理权限，需要支持 AVX2、FMA、F16C 的 x86-64 CPU。程序代码为 MIT，模型与运行时适用 NeuTTS Open License 1.1，请查阅项目授权及商业用途限制。
       keywords: 语音合成,文字转语音,TTS,音色,NeuTTS
       source: https://github.com/ca-x/neutts-mini-box
       source_author: ca-x
