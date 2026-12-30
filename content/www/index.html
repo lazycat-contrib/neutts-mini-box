@@ -236,11 +236,13 @@
         请仅录制本人或已获授权的声音。录音将发给当前服务器编码，仅保存音色和原文。麦克风要求
         HTTPS 或 localhost。
       </p>
+      <label><input type="checkbox" id="autoText" /> <span data-en="Auto-transcribe with TinyASR instead of using the text above. Install the matching language pack first.">使用 TinyASR 自动识别，忽略上方原文。请先下载对应语言包。</span></label>
       <button class="primary" id="record" data-en="Record for 5 seconds">
         开始录音 · 5 秒
       </button>
     </section>
     <section hidden>
+      <h3 data-en="Speech synthesis · NeuTTS Mini 1">语音合成 · NeuTTS Mini 1</h3>
       <label
         ><span data-en="Source">下载来源</span>　<select id="source">
           <option value="ms">ModelScope</option>
@@ -265,6 +267,17 @@
         ><button id="check" data-en="Verify files">校验文件</button>
       </div>
       <pre id="report"></pre>
+      <h3 data-en="Speech recognition · TinyASR">语音识别 · TinyASR</h3>
+      <label><span data-en="Language pack">语言包</span>　<select id="asrLanguage">
+        <option value="zh">中文 · zh</option><option value="en">English / Español / Italiano / Português</option>
+        <option value="ja">日本語</option><option value="ko">한국어</option><option value="fr">Français / Deutsch</option><option value="yue">粤语 · yue</option>
+      </select></label>
+      <p data-en="Optional download from GitHub. Audio stays on this server.">从 GitHub 按需下载，语音识别在当前服务器完成。</p>
+      <div class="row">
+        <button class="primary" id="asrDownload" data-en="Install pack">下载语言包</button>
+        <button id="asrCheck" data-en="Verify pack">校验语言包</button>
+      </div>
+      <pre id="asrReport"></pre>
     </section>
     <section hidden>
       <p data-en="OpenAI-compatible speech · use the selected voice ID">
@@ -272,7 +285,10 @@
       </p>
       <p data-en="Only external clients need the API key from setup. Set NEUTTS_API_KEY before running the example.">仅外部客户端需要安装向导中的 API Key。运行示例前请设置环境变量 NEUTTS_API_KEY。</p>
       <pre id="example"></pre>
-      <button id="copy" data-en="Copy example">复制示例</button>
+      <button id="copy" data-en="Copy speech example">复制合成示例</button>
+      <p data-en="Transcription · WAV up to 60 seconds · install the matching pack first">语音转写 · 最长 60 秒 WAV · 请先安装对应语言包</p>
+      <pre id="asrExample"></pre>
+      <button id="copyAsr" data-en="Copy transcription example">复制转写示例</button>
     </section>
     <output aria-live="polite"></output>
   </main>
@@ -280,5 +296,5 @@
     <small>NeuTTS Mini 1　/　Q8_0</small
     ><small>24 kHz　·　MP3 / WAV / PCM</small>
   </footer>
-  <script src="/app.js?v=0.1.4" defer></script>
+  <script src="/app.js?v=0.2.0" defer></script>
 </html>

@@ -13,7 +13,7 @@ update:
 release:
   use_github_release_notes: false
   store_changelog_format: plain
-  changelog_template: 'NeuTTS Mini Box {{.Version}}：登录懒猫即可合成语音、制作音色和管理模型，无需填写 API Key。外部调用仍需密钥。'
+  changelog_template: 'NeuTTS Mini Box {{.Version}}：新增 TinyASR 本地语音转写和录音原文自动识别，合成模型与识别语言包分开管理。'
 build:
   toolchains:
     - kind: docker
@@ -32,7 +32,7 @@ stores:
 
         允许麦克风权限后，按原文朗读 5 秒即可创建音色。录音发送到自己的微服编码，保留音色和原文，不保存原始录音。请仅使用本人或已获授权的声音。内置 NeuTTS Mini 1、解码器和 Voice Encoder，可校验文件并通过 ModelScope 修复。
 
-        单实例运行，网页登录懒猫即可使用，无需填写 API Key。登录用户共享音色和模型管理权限，需要支持 AVX2、FMA、F16C 的 x86-64 CPU。程序代码为 MIT，模型与运行时适用 NeuTTS Open License 1.1，请查阅项目授权及商业用途限制。
+        TinyASR 语言包可按需下载。支持自动识别录音原文，也可通过 OpenAI 兼容接口转写 WAV。单实例运行，网页登录懒猫即可使用，无需填写 API Key。登录用户共享音色和模型管理权限，需要支持 AVX2、FMA、F16C 的 x86-64 CPU。主程序为 MIT，独立 TinyASR 工具为 GPL-3.0-or-later，NeuTTS 模型与运行时适用 NeuTTS Open License 1.1，请查阅项目授权及商业用途限制。
       keywords: 语音合成,文字转语音,TTS,音色,NeuTTS
       source: https://github.com/ca-x/neutts-mini-box
       source_author: ca-x
@@ -51,4 +51,4 @@ stores:
     skip_if_version_exists: true
     resolve_by_name: false
     name: NeuTTS Mini Box
-    summary: 在微服本地合成语音、试听与保存 WAV，使用麦克风录制音色。内置 NeuTTS Mini 1、解码器与 Voice Encoder。
+    summary: 在微服本地合成语音、试听与保存 WAV，使用麦克风录制音色。支持 TinyASR 自动识别录音原文与 WAV 转写。
