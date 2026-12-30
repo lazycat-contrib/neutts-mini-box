@@ -13,7 +13,7 @@ update:
 release:
   use_github_release_notes: false
   store_changelog_format: plain
-  changelog_template: 'NeuTTS Mini Box {{.Version}}：单实例运行，网页可直接访问，使用 API Key 连接并共享模型和音色。'
+  changelog_template: 'NeuTTS Mini Box {{.Version}}：安装向导默认随机生成 32 位 API Key，也可手动输入至少 16 位的自定义密钥。'
 build:
   toolchains:
     - kind: docker
